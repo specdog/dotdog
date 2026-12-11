@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           package-manager-cache: false
           node-version: '24'
@@ -40,19 +40,19 @@ jobs:
         run: |
           node scripts/check-release.mjs --output "$RUNNER_TEMP/dotdog-release"
           echo "DOTDOG_RELEASE_ARCHIVE=$RUNNER_TEMP/dotdog-release/$(node -p "require(process.env.RUNNER_TEMP + '/dotdog-release/release.json').artifact")" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           package-manager-cache: false
           node-version: '22.12.0'
       - name: Verify the same archive on the minimum Node runtime
         run: node scripts/check-release.mjs --tarball "$DOTDOG_RELEASE_ARCHIVE"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           package-manager-cache: false
           node-version: '26'
       - name: Verify the same archive on Node 26
         run: node scripts/check-release.mjs --tarball "$DOTDOG_RELEASE_ARCHIVE"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           package-manager-cache: false
           node-version: '24'
